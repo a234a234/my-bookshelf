@@ -2,6 +2,8 @@
 
 읽은 책에 별점과 서평을 남기는 Next.js 책장입니다.
 
+**배포 주소:** https://my-bookshelf-lemon-tau.vercel.app
+
 ## 실행
 
 ```bash
