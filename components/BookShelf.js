@@ -18,7 +18,7 @@ const matchesView = (book, view) =>
   view === 'all' || (view === 'saved' && book.saved) || (view === 'reviews' && book.review);
 
 export default function BookShelf({ initialBooks }) {
-  const [books, setBooks] = useBooks(initialBooks);
+  const [books, setBooks, restoreBooks] = useBooks(initialBooks);
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState('전체');
   const [view, setView] = useState('all');
@@ -54,15 +54,6 @@ export default function BookShelf({ initialBooks }) {
   function removeBook(target) {
     if (!window.confirm(`《${target.title}》을(를) 책장에서 삭제할까요?`)) return;
     setBooks((current) => current.filter((book) => book.id !== target.id));
-  }
-
-  function restoreBooks() {
-    setBooks((current) => [
-      ...initialBooks.map(
-        (original) => current.find((book) => book.id === original.id) ?? withDefaults(original)
-      ),
-      ...current.filter((book) => book.isCustom),
-    ]);
   }
 
   const keyword = query.trim().toLowerCase();
@@ -130,7 +121,7 @@ export default function BookShelf({ initialBooks }) {
         <p aria-live="polite">{visibleBooks.length}권의 책</p>
         <div>
           {hasRemoved && (
-            <button type="button" className="text-button" onClick={restoreBooks}>
+            <button type="button" className="text-button" onClick={() => restoreBooks()}>
               삭제한 기본 도서 되돌리기
             </button>
           )}

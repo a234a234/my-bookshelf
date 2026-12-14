@@ -3,12 +3,11 @@
 import { useState } from 'react';
 import ReviewForm from './ReviewForm';
 import StarRating from './StarRating';
-import { withDefaults } from '@/lib/storage';
 import { useBooks } from '@/lib/useBooks';
 
 // 상세 페이지에서 "내 기록"(별점·읽음·서재·서평)을 다루는 영역
 export default function MyRecord({ bookId, initialBooks }) {
-  const [books, setBooks] = useBooks(initialBooks);
+  const [books, setBooks, restoreBooks] = useBooks(initialBooks);
   const [message, setMessage] = useState('');
   const mine = books.find((book) => book.id === bookId);
 
@@ -19,16 +18,11 @@ export default function MyRecord({ bookId, initialBooks }) {
     setMessage(notice);
   }
 
-  function restore() {
-    const original = initialBooks.find((book) => book.id === bookId);
-    setBooks((current) => [...current, withDefaults(original)]);
-  }
-
   if (!mine) {
     return (
       <section className="detail-section">
         <p>책장에서 삭제한 책입니다.</p>
-        <button type="button" className="button" onClick={restore}>
+        <button type="button" className="button" onClick={() => restoreBooks([bookId])}>
           책장에 다시 담기
         </button>
       </section>
